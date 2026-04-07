@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Smartphone moto-g32</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav {
+            background-color: #ddd;
+            padding: 15px 0;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 10px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+        }
+        main {
+            padding: 20px;
+        }
+        footer {
+            background-color: #333;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="Img/nome-moto-g32.png">
+    </header>
+</main>
+<nav>
+    <ul>
+        <li><a href="index.html">Página Inicial</a></li>
+        <li><a href="http://support.lenovo.com/" target="_blank">Suporte</a></li>
+    </ul>
+</nav>
+    <main>
+        <img id="productImage" src="Img/Moto-Preto/Cel.Seq1.png" height="350">
+        <button id="nextButton"><img src="Img/seta 1.png" width="55"></button>
+   
+    <script>
+        var productImages = ["Img/Moto-Preto/Cel.Seq1.png", "Img/Moto-Preto/Cel.Seq2.png", "Img/Moto-Preto/Cel.Seq3.png", "Img/Moto-Preto/Cel.Seq4.png", "Img/Moto-Preto/Cel.Seq5.png"];
+        var productColors = ["Preto", "Preto", "Preto", "Preto", "Preto"];
+        var currentIndex = 0;
+        var currentColor = "Preto";
+    
+        // Função para atualizar a imagem do produto e a cor
+        function updateProductInfo() {
+            document.getElementById("productImage").src = productImages[currentIndex];
+            document.getElementById("productColor").innerHTML = "Cor: <b>" + productColors[currentIndex] + "</b>";
+        }
+    
+        // Botão "Próximo" - Avançar para a próxima imagem e cor
+        document.getElementById("nextButton").addEventListener("click", function() {
+            currentIndex = (currentIndex + 1) % productImages.length;
+            updateProductInfo();
+        });
+    
+        // Inicialmente, exibe a primeira imagem e a cor
+        updateProductInfo();
+    </script>    
+</body>
+</html>
